@@ -8,19 +8,32 @@
     body { font-family: sans-serif; text-align: center; padding: 20px; background: #111; color: #fff; margin: 0; }
     .box { max-width: 380px; margin: 0 auto; background: #1b1b1b; padding: 18px; border-radius: 14px; }
     .guide { line-height: 1.8; font-size: 15px; background: #262626; padding: 14px; border-radius: 10px; margin-bottom: 16px; }
-    img { max-width: 250px; width: 100%; background: #fff; padding: 10px; border-radius: 12px; }
+    img.qr { max-width: 250px; width: 100%; background: #fff; padding: 10px; border-radius: 12px; }
     .btn { display: block; margin-top: 16px; padding: 13px 18px; background: #00c853; color: #000; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 16px; }
-    .tip { margin-top: 12px; font-size: 13px; color: #ccc; line-height: 1.6; }
+    .app-row { display: flex; gap: 10px; margin-top: 12px; }
+    .app-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; color: #fff; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 14px; }
+    .app-btn img { width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; }
+    .jc { background: #e65100; }
+    .ep { background: #00a859; }
   </style>
 </head>
 <body>
   <div class="box">
     <div class="guide">
-      طریقہ: پہلے نیچے <b>Download QR</b> دبا کر کوڈ ڈاؤن لوڈ کریں۔ پھر گیم میں واپس جا کر اپنی <b>JazzCash</b> یا <b>Easypaisa</b> ایپ کھولیں، QR کوڈ اسکین کریں، جتنی رقم ڈپازٹ کرنی ہے لکھیں اور ڈپازٹ کریں۔ آپ کی گیم میں پیسے جمع ہو جائیں گے۔
+      طریقہ: پہلے نیچے <b>Download QR</b> دبا کر کوڈ ڈاؤن لوڈ کریں۔ پھر نیچے سے <b>JazzCash</b> یا <b>Easypaisa</b> کھولیں (یا گیم میں واپس جا کر وہاں سے بھی کھول سکتے ہیں)۔
     </div>
-    <img src="./raast-qr.png" alt="Raast QR">
-    <a class="btn" href="./raast-qr.png" download="raast-qr.png">Download QR</a>
-    <div class="tip">اگر بٹن سے ڈاؤن لوڈ نہ ہو تو QR تصویر پر تھوڑی دیر انگلی دبا کر <b>Download image</b> پر کلک کریں۔</div>
+    <img class="qr" src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" alt="Raast QR">
+    <a class="btn" href="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" download="raast-qr.png">Download QR</a>
+    <div class="app-row">
+      <a class="app-btn jc" href="intent://#Intent;package=com.techlogix.mobilinkcustomer;end">
+        <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/jazzzzzcash.png" alt="JazzCash">
+        <span>JazzCash</span>
+      </a>
+      <a class="app-btn ep" href="intent://#Intent;package=pk.com.telenor.phoenix;end">
+        <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/easypaisa.png" alt="Easypaisa">
+        <span>Easypaisa</span>
+      </a>
+    </div>
   </div>
 </body>
 </html>
