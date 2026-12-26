@@ -15,9 +15,34 @@
     .app-btn img { width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; }
     .jc { background: #e65100; }
     .ep { background: #00a859; }
+
+    /* Guided Spotlight Tour Overlay */
+    #dt-tour-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #dt-tour-backdrop.active {
+      opacity: 1;
+    }
+    .dt-spotlight-target {
+      position: relative;
+      z-index: 9999 !important;
+      box-shadow: 0 0 0 4px #ffffff, 0 0 26px rgba(255, 255, 255, 0.95) !important;
+      transform: scale(1.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
   </style>
 </head>
 <body>
+    <div id="dt-tour-backdrop" aria-hidden="true"></div>
+
     <div class="box">
     <div class="guide">
       طریقہ: پہلے نیچے <b>Download QR</b> دبا کر کوڈ ڈاؤن لوڈ کریں۔ اگر گیلری میں نہ ملے تو <b>Files / Downloads</b> چیک کریں یا QR کا <b>اسکرین شاٹ</b> لے لیں۔ پھر نیچے سے <b>JazzCash</b> یا <b>Easypaisa</b> کھولیں (یا گیم میں واپس جا کر وہاں سے بھی کھول سکتے ہیں) اور اپنی گیلری سے اپنے QR Code کو سلیکٹ کر کے اسکین 🔍 کریں، جتنی رقم Deposit کرنا چاہتے ہیں وہ سلیکٹ کریں، گیم میں اسی وقت رقم منتقل ہو جائے گی۔ شکریہ🥳🥳
@@ -36,5 +61,87 @@
       </a>
     </div>
   </div>
+
+  <script>
+    (function () {
+      var backdrop = document.getElementById("dt-tour-backdrop");
+      var downloadBtn = document.querySelector(".btn");
+      var easypaisaBtn = document.querySelector(".app-btn.ep");
+      var jazzcashBtn = document.querySelector(".app-btn.jc");
+
+      var activeEl = null;
+      var stepTimer = null;
+      var postDownloadStarted = false;
+
+      function clearSpotlight() {
+        if (stepTimer) {
+          clearTimeout(stepTimer);
+          stepTimer = null;
+        }
+        if (activeEl) {
+          activeEl.classList.remove("dt-spotlight-target");
+          activeEl = null;
+        }
+        if (backdrop) {
+          backdrop.classList.remove("active");
+        }
+      }
+
+      function highlightElement(el, durationMs, onDone) {
+        if (!el || !backdrop) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        if (activeEl && activeEl !== el) {
+          activeEl.classList.remove("dt-spotlight-target");
+        }
+        activeEl = el;
+        backdrop.classList.add("active");
+        el.classList.add("dt-spotlight-target");
+
+        if (stepTimer) clearTimeout(stepTimer);
+        stepTimer = setTimeout(function () {
+          el.classList.remove("dt-spotlight-target");
+          if (activeEl === el) activeEl = null;
+          if (typeof onDone === "function") {
+            onDone();
+          } else {
+            clearSpotlight();
+          }
+        }, durationMs);
+      }
+
+      function runAfterDownloadSequence() {
+        if (postDownloadStarted) return;
+        postDownloadStarted = true;
+
+        highlightElement(easypaisaBtn, 1000, function () {
+          highlightElement(jazzcashBtn, 1000, function () {
+            clearSpotlight();
+          });
+        });
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", function () {
+          // اگر یوزر 2 سیکنڈ سے پہلے ڈاؤن لوڈ دبا دے تو سیدھا Easypaisa -> JazzCash سیکوئنس چلے
+          if (activeEl === downloadBtn && stepTimer) {
+            clearTimeout(stepTimer);
+            downloadBtn.classList.remove("dt-spotlight-target");
+            activeEl = null;
+          }
+          runAfterDownloadSequence();
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        highlightElement(downloadBtn, 2000, function () {
+          if (!postDownloadStarted) {
+            clearSpotlight();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
