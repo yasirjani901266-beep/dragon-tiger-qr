@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raast QR Download</title>
   <style>
-    body { font-family: sans-serif; text-align: center; padding: 20px; background: #111; color: #fff; margin: 0; }
-    .box { max-width: 380px; margin: 0 auto; background: #1b1b1b; padding: 18px; border-radius: 14px; }
-    .guide { line-height: 1.8; font-size: 15px; background: #262626; padding: 14px; border-radius: 10px; margin-bottom: 16px; }
-    img.qr { max-width: 250px; width: 100%; background: #fff; padding: 10px; border-radius: 12px; }
-    .btn { display: block; margin-top: 16px; padding: 13px 18px; background: #00c853; color: #000; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 16px; }
-    .app-row { display: flex; gap: 10px; margin-top: 12px; }
-    .app-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; color: #fff; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 14px; }
-    .app-btn img { width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; }
+    body { font-family: sans-serif; text-align: center; padding: 10px 12px 24px; background: #111; color: #fff; margin: 0; }
+    .box { max-width: 380px; margin: 0 auto; background: #1b1b1b; padding: 12px; border-radius: 14px; }
+    .guide { line-height: 1.5; font-size: 12.5px; background: #262626; padding: 10px 11px; border-radius: 10px; margin-bottom: 10px; }
+    img.qr { max-width: 175px; width: 100%; background: #fff; padding: 7px; border-radius: 10px; display: block; margin: 0 auto; }
+    .btn { display: block; margin-top: 10px; padding: 10px 14px; background: #00c853; color: #000; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 14.5px; }
+    .app-row { display: flex; gap: 8px; margin-top: 9px; position: relative; }
+    .app-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; color: #fff; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 13px; }
+    .app-btn img { width: 19px; height: 19px; border-radius: 5px; background: #fff; padding: 2px; }
     .jc { background: #e65100; }
     .ep { background: #00a859; }
 
@@ -20,10 +20,10 @@
     #dt-tour-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      z-index: 9998;
+      z-index: 9990;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -32,10 +32,10 @@
       opacity: 1;
     }
     .dt-spotlight-target {
-      position: relative;
-      z-index: 9999 !important;
-      box-shadow: 0 0 0 4px #ffffff, 0 0 26px rgba(255, 255, 255, 0.95) !important;
-      transform: scale(1.04);
+      position: relative !important;
+      z-index: 9995 !important;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 24px rgba(255, 255, 255, 0.98) !important;
+      transform: scale(1.03);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
   </style>
@@ -115,8 +115,8 @@
         if (postDownloadStarted) return;
         postDownloadStarted = true;
 
-        highlightElement(easypaisaBtn, 1000, function () {
-          highlightElement(jazzcashBtn, 1000, function () {
+        highlightElement(easypaisaBtn, 4000, function () {
+          highlightElement(jazzcashBtn, 4000, function () {
             clearSpotlight();
           });
         });
@@ -124,7 +124,6 @@
 
       if (downloadBtn) {
         downloadBtn.addEventListener("click", function () {
-          // اگر یوزر 2 سیکنڈ سے پہلے ڈاؤن لوڈ دبا دے تو سیدھا Easypaisa -> JazzCash سیکوئنس چلے
           if (activeEl === downloadBtn && stepTimer) {
             clearTimeout(stepTimer);
             downloadBtn.classList.remove("dt-spotlight-target");
@@ -135,7 +134,7 @@
       }
 
       window.addEventListener("DOMContentLoaded", function () {
-        highlightElement(downloadBtn, 2000, function () {
+        highlightElement(downloadBtn, 4000, function () {
           if (!postDownloadStarted) {
             clearSpotlight();
           }
