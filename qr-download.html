@@ -38,32 +38,162 @@
       transform: scale(1.03);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
+
+    /* Phone Gate Styles */
+    #phoneGate {
+      position: fixed;
+      inset: 0;
+      background: #111;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-box {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 24px 18px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    .gate-box h2 { margin: 0 0 8px; color: #fff; font-size: 20px; }
+    .gate-box p { margin: 0 0 14px; color: #aaa; font-size: 13px; line-height: 1.5; }
+    .phone-input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background: #262626;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .gate-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: #00c853;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .gate-error {
+      color: #ff5252;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Premium Sub Box */
+    .premium-box {
+      max-width: 380px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #2a1e00, #1b1b1b);
+      border: 1px solid #f5b041;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .premium-badge {
+      display: inline-block;
+      background: #f5b041;
+      color: #000;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .premium-box h3 { margin: 0 0 4px; color: #f5b041; font-size: 16px; }
+    .premium-box p { margin: 0 0 10px; color: #ccc; font-size: 12px; }
+    .premium-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #f5b041;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Phone Gate (First Screen) -->
+  <div id="phoneGate">
+    <div class="gate-box">
+      <h2>خوش آمدید</h2>
+      <p>آگے بڑھنے اور ڈیپازٹ سسٹم کھولنے کے لیے اپنا موبائل نمبر درج کریں۔</p>
+      <input type="tel" id="phoneInput" class="phone-input" placeholder="03XXXXXXXXX" maxlength="11" />
+      <div id="gateError" class="gate-error">براہ کرم صحیح 11 ہندسوں کا نمبر درج کریں۔</div>
+      <button class="gate-btn" onclick="verifyPhone()">جمع کریں</button>
+    </div>
+  </div>
+
+  <!-- Main System (Hidden initially) -->
+  <div id="mainSystem" style="display:none;">
     <div id="dt-tour-backdrop" aria-hidden="true"></div>
 
-    <div class="box">
-    <div class="guide">
-      طریقہ: پہلے نیچے <b>Download QR</b> دبا کر کوڈ ڈاؤن لوڈ کریں۔ اگر گیلری میں نہ ملے تو <b>Files / Downloads</b> چیک کریں یا QR کا <b>اسکرین شاٹ</b> لے لیں۔ پھر نیچے سے <b>JazzCash</b> یا <b>Easypaisa</b> کھولیں (یا گیم میں واپس جا کر وہاں سے بھی کھول سکتے ہیں) اور اپنی گیلری سے اپنے QR Code کو سلیکٹ کر کے اسکین 🔍 کریں، جتنی رقم Deposit کرنا چاہتے ہیں وہ سلیکٹ کریں، گیم میں اسی وقت رقم منتقل ہو جائے گی۔ شکریہ🥳🥳
+    <!-- Premium Subscription Box -->
+    <div class="premium-box">
+      <div class="premium-badge">PREMIUM</div>
+      <h3>VIP پریمیم سبسکرپشن</h3>
+      <p>خصوصی بونس اور تیز ودڈرا کے لیے ابھی جوائن کریں۔</p>
+      <button class="premium-btn">پریمیم خریدیں</button>
     </div>
 
-    <img class="qr" src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" alt="Raast QR">
-    <a class="btn" href="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" download="raast-qr.png">Download QR</a>
-    <div class="app-row">
-      <a class="app-btn jc" href="intent://#Intent;package=com.techlogix.mobilinkcustomer;end">
-        <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/jazzcash.png" alt="JazzCash">
-        <span>JazzCash</span>
-      </a>
-      <a class="app-btn ep" href="intent://#Intent;package=pk.com.telenor.phoenix;end">
-        <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/easypaisa.png" alt="Easypaisa">
-        <span>Easypaisa</span>
-      </a>
+    <div class="box">
+      <div class="guide">
+        طریقہ: پہلے نیچے <b>Download QR</b> دبا کر کوڈ ڈاؤن لوڈ کریں۔ اگر گیلری میں نہ ملے تو <b>Files / Downloads</b> چیک کریں یا QR کا <b>اسکرین شاٹ</b> لے لیں۔ پھر نیچے سے <b>JazzCash</b> یا <b>Easypaisa</b> کھولیں (یا گیم میں واپس جا کر وہاں سے بھی کھول سکتے ہیں) اور اپنی گیلری سے اپنے QR Code کو سلیکٹ کر کے اسکین 🔍 کریں، جتنی رقم Deposit کرنا چاہتے ہیں وہ سلیکٹ کریں، گیم میں اسی وقت رقم منتقل ہو جائے گی۔ شکریہ🥳🥳
+      </div>
+
+      <img class="qr" src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" alt="Raast QR">
+      <a class="btn" href="https://yasirjani901266-beep.github.io/dragon-tiger-qr/raast-qr.png" download="raast-qr.png">Download QR</a>
+      <div class="app-row">
+        <a class="app-btn jc" href="intent://#Intent;package=com.techlogix.mobilinkcustomer;end">
+          <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/jazzcash.png" alt="JazzCash">
+          <span>JazzCash</span>
+        </a>
+        <a class="app-btn ep" href="intent://#Intent;package=pk.com.telenor.phoenix;end">
+          <img src="https://yasirjani901266-beep.github.io/dragon-tiger-qr/easypaisa.png" alt="Easypaisa">
+          <span>Easypaisa</span>
+        </a>
+      </div>
     </div>
   </div>
 
   <script>
-    (function () {
+    // Phone Verification Logic
+    function verifyPhone() {
+      var phone = document.getElementById('phoneInput').value.trim();
+      var error = document.getElementById('gateError');
+
+      if (phone.length === 11 && /^[0-9]+$/.test(phone)) {
+        error.style.display = 'none';
+        document.getElementById('phoneGate').style.display = 'none';
+        document.getElementById('mainSystem').style.display = 'block';
+        // Spotlight tour starts now
+        initSpotlightTour();
+      } else {
+        error.style.display = 'block';
+      }
+    }
+
+    // Original Guided Spotlight Tour Logic
+    function initSpotlightTour() {
       var backdrop = document.getElementById("dt-tour-backdrop");
       var downloadBtn = document.querySelector(".btn");
       var easypaisaBtn = document.querySelector(".app-btn.ep");
@@ -133,14 +263,13 @@
         });
       }
 
-      window.addEventListener("DOMContentLoaded", function () {
-        highlightElement(downloadBtn, 4000, function () {
-          if (!postDownloadStarted) {
-            clearSpotlight();
-          }
-        });
+      // Start first highlight
+      highlightElement(downloadBtn, 4000, function () {
+        if (!postDownloadStarted) {
+          clearSpotlight();
+        }
       });
-    })();
+    }
   </script>
 </body>
 </html>
